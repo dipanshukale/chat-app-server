@@ -15,6 +15,9 @@ export function createApp({ chatRoutes }) {
   app.use(morgan("dev"));
   app.use(corsMiddleware());
 
+  // Serve uploaded files statically so image URLs work in the browser
+  app.use("/uploads", express.static("uploads"));
+
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());

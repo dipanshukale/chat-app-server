@@ -10,7 +10,8 @@ import {
 export const sendController = (io) =>
   asyncHandler(async (req, res) => {
     const { senderId, receiverId, message } = req.body;
-    const imagePath = req.file ? req.file.path : null;
+    const baseUrl = `${req.protocol}://${req.get("host")}`;
+    const imagePath = req.file ? `${baseUrl}/uploads/${req.file.filename}` : null;
     const newMessage = await sendMessage({ senderId, receiverId, message, imagePath });
 
     io.to([senderId, receiverId].sort().join("-")).emit("newMessage", newMessage);
@@ -23,7 +24,9 @@ export const uploadController = asyncHandler(async (req, res) => {
     err.statusCode = 400;
     throw err;
   }
-  res.json({ imageUrl: `${req.file.filename || req.file.path}` });
+  const baseUrl = `${req.protocol}://${req.get("host")}`;
+  const imageUrl = `${baseUrl}/uploads/${req.file.filename}`;
+  res.json({ imageUrl });
 });
 
 export const unreadCountController = asyncHandler(async (req, res) => {
