@@ -8,15 +8,12 @@ import { errorHandler, notFound } from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 
-export function createApp({ chatRoutes }) {
+export function createApp({ messageRoutes }) {
   const app = express();
 
   app.use(helmet());
   app.use(morgan("dev"));
   app.use(corsMiddleware());
-
-  // Serve uploaded files statically so image URLs work in the browser
-  app.use("/uploads", express.static("uploads"));
 
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
@@ -24,7 +21,7 @@ export function createApp({ chatRoutes }) {
 
   app.use(authRoutes);
   app.use(userRoutes);
-  app.use(chatRoutes);
+  app.use(messageRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
